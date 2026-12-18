@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'ruqyah-shell-v2';
+const SHELL_CACHE = 'ruqyah-shell-v3';
 const DATA_CACHE = 'ruqyah-data-v1';
 const FONTS_CACHE = 'ruqyah-fonts-v1';
 const ACTIVE_CACHES = new Set([SHELL_CACHE, DATA_CACHE, FONTS_CACHE]);

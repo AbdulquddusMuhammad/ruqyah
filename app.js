@@ -126,13 +126,16 @@ const NEEDED_CHAPTERS = [...new Set(
  COLLECTIONS.flatMap(c => c.sections.flatMap(s => s.verses.map(v => Number(v.reference.split(':')[0]))))
 )].sort((a,b)=>a-b);
 
+// Clear legacy v1 cache that stored empty translations when reading .text instead of .translation
+try{ localStorage.removeItem('chapterCache_v1'); }catch(e){}
+
 // Optional pre-bundled quran-data.js populates window.QURAN_DATA.
-const chapters = window.QURAN_DATA || store.get('chapterCache_v1',{});
+const chapters = window.QURAN_DATA || store.get('chapterCache_v2',{});
 window.QURAN_DATA = chapters;
 
 const pendingChapters = new Map();
 
-function persist(){ store.set('chapterCache_v1',chapters); }
+function persist(){ store.set('chapterCache_v2',chapters); }
 
 async function loadChapter(n){
  if(chapters[n]) return chapters[n];
@@ -142,10 +145,18 @@ async function loadChapter(n){
    fetch(BASE+AR_PATH+n+'.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}),
    fetch(BASE+EN_PATH+n+'.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
   ]);
+  const enById = {};
+  (en.verses||[]).forEach((v,i)=>{
+   const num = parseInt(String(v.id).split(':').pop(),10) || (i+1);
+   enById[num] = v;
+  });
   const out = {};
   ar.verses.forEach((v,i)=>{
    const num = parseInt(String(v.id).split(':').pop(),10) || (i+1);
-   out[num] = {ar:v.text, en:(en.verses[i]&&en.verses[i].text)||''};
+   const ev = enById[num] || (en.verses && en.verses[i]);
+   const rawEn = (ev && (ev.translation || ev.text)) || '';
+   const cleanEn = rawEn.replace(/^\(\d+\)\s*/,'').replace(/\[\d+\]/g,'').trim();
+   out[num] = {ar:v.text, en:cleanEn};
   });
   chapters[n]=out;
   persist();
