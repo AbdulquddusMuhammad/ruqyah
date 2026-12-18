@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="My Quranic Prayer Collection">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#247d5f"/>
+      <stop offset="100%" stop-color="#175742"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g transform="translate(256 256)">
+    <!-- Outer 8-point star (Rub el Hizb) -->
+    <rect x="-126" y="-126" width="252" height="252" rx="18" fill="none" stroke="#faf6ee" stroke-width="18"/>
+    <rect x="-126" y="-126" width="252" height="252" rx="18" fill="none" stroke="#faf6ee" stroke-width="18" transform="rotate(45)"/>
+    <!-- Inner subtle gold accent ring and star -->
+    <circle r="74" fill="#175742" stroke="#e2b959" stroke-width="10"/>
+    <polygon points="0,-42 11,-11 42,0 11,11 0,42 -11,11 -42,0 -11,-11" fill="#faf6ee"/>
+    <circle r="10" fill="#e2b959"/>
+  </g>
+</svg>

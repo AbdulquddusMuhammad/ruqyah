@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My Quranic Prayer Collection</title>
+  <meta name="description" content="Comprehensive Quranic Ruqyah, protection, truth, and clarity prayer collection with offline support.">
+  <meta name="theme-color" content="#ebe6dc">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Ruqyah">
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <img src="./icons/icon.svg" alt="" width="28" height="28">
+        </div>
+        <div class="brand-text">
+          <h1>My Quranic Prayer Collection</h1>
+          <div class="brand-sub">
+            <span id="offlinePill" class="pill" aria-live="polite">Checking cache...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="save" class="btn" type="button" title="Download all surahs into app cache for offline use">Cache offline</button>
+        <button id="installBtn" class="btn btn-clay hidden" type="button">Install App</button>
+        <button id="tDark" class="btn btn-icon" type="button" aria-label="Toggle dark theme" title="Toggle dark theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="banner" aria-live="polite"></div>
+
+    <section class="controls-dock" aria-label="Reading controls">
+      <nav class="tabs-track" id="tabs" aria-label="Prayer collections"></nav>
+
+      <div class="toolbar-row">
+        <div class="search-well">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input type="search" id="q" placeholder="Search surah, reference or meaning..." aria-label="Search verses">
+          <button id="qClear" class="search-clear hidden" type="button" aria-label="Clear search">&times;</button>
+        </div>
+
+        <div class="tool-group">
+          <button id="tEn" class="btn on" type="button">Translation</button>
+          <button id="tFav" class="btn" type="button">
+            <span>★ Favorites</span>
+            <span id="favCount" class="badge-count">0</span>
+          </button>
+          <div class="stepper" role="group" aria-label="Arabic font size">
+            <button id="minus" type="button" aria-label="Decrease Arabic font size">A−</button>
+            <span id="fsVal" class="stepper-val">2.0</span>
+            <button id="plus" type="button" aria-label="Increase Arabic font size">A+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav id="jumpStrip" class="jump-strip" aria-label="Jump to section"></nav>
+    <div id="content"></div>
+  </main>
+
+  <button id="fabTop" class="fab-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+  <div id="updateToast" class="toast hidden" role="status" aria-live="polite">
+    <span>A new version is ready.</span>
+    <button id="updateBtn" class="btn" type="button">Update</button>
+  </div>
+
+  <!-- Optional offline data bundle: if you place quran-data.js alongside this file, uncomment below -->
+  <!-- <script src="./quran-data.js"></script> -->
+  <script src="./app.js"></script>
+</body>
+</html>
